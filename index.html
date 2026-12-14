@@ -447,6 +447,14 @@ fbq('track','PageView');
   }), {threshold:.15});
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
 
+  /* ===== МЕТКА ИСТОЧНИКА: ссылка на сайт с ?from=target передаёт метку в бота ===== */
+  const from = (new URLSearchParams(location.search).get('from') || '').replace(/[^\w-]/g, '').slice(0, 20);
+  if (from) document.querySelectorAll('a[href*="t.me/narodnyy_smmshchik_bot"]').forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set('start', ((u.searchParams.get('start') || 'site') + '_' + from).slice(0, 64));
+    a.href = u.toString();
+  });
+
   /* ===== META PIXEL ===== */
   document.querySelectorAll('.js-tg').forEach(a => a.addEventListener('click', () => {
     if (!window.fbq) return;
